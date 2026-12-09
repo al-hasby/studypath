@@ -1,0 +1,26 @@
+[Unit]
+Description=StudyPath API
+After=network.target
+
+[Service]
+Type=simple
+User=studypath
+Group=studypath
+WorkingDirectory=/opt/studypath/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/studypath.env
+ExecStart=/usr/bin/node --max-old-space-size=192 src/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/studypath/backend/data
+UMask=0077
+MemoryMax=320M
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

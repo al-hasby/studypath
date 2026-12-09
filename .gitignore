@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.local
+*.sqlite*
+.vercel/
+coverage/
+*.tsbuildinfo
+.local/
+
+# Environment and secrets
+.env.*
+!.env.example
+
+# SQLite database
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Logs
+*.log
