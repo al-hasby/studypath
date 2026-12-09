@@ -3,7 +3,7 @@ import { createApp } from "./app.js";
 const db = openDatabase();
 const app = await createApp(db);
 const server = app.listen(
-  Number(process.env.PORT || 3001),
+  Number(process.env.PORT || 3003),
   process.env.HOST || "127.0.0.1",
   () => console.log("StudyPath API listening"),
 );

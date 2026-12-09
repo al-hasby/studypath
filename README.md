@@ -10,7 +10,7 @@ All calendar dates use Asia/Jakarta. The default weekly plan is 735 minutes; sub
 
 ## Local development (Windows PowerShell)
 
-Install Node.js **24 LTS** and pnpm. Run these in separate terminals:
+Install Node.js **22.23.5** and pnpm. Run these in separate terminals:
 
 ```powershell
 cd backend
@@ -29,7 +29,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:5173 (use this exact origin). Vite forwards `/api` to `127.0.0.1:3001`. Optional frontend `.env` can override `API_PROXY_TARGET`. Keep backend `APP_ORIGIN` matched to the browser origin. No frontend secrets or CORS configuration are needed.
+Open http://localhost:5173 (use this exact origin). Vite forwards `/api` to `127.0.0.1:3003`. Optional frontend `.env` can override `API_PROXY_TARGET`. Keep backend `APP_ORIGIN` matched to the browser origin. No frontend secrets or CORS configuration are needed.
 
 ## Checks
 
@@ -57,7 +57,7 @@ The optional AI generator appears in **Impor paket** after configuring the three
 
 ## Production
 
-The [deployment runbook](docs/DEPLOYMENT.md) covers Vercel, SSH/SCP to the Raspberry Pi, Node 24, systemd, the private environment, backups and verification through the existing tunnel. Use a single backend process.
+The [deployment runbook](docs/DEPLOYMENT.md) covers Vercel and SSH/SCP to the Raspberry Pi on port 22, Node.js 22.23.5, localhost port 3003, systemd, the private environment, SQLite backups and the existing Cloudflare Tunnel. Use a single backend process. `scripts/deploy.ps1` prepares `frontend/vercel.json` from the public HTTPS origins and deploys only the StudyPath backend service when explicitly requested.
 
 See [architecture](docs/ARCHITECTURE.md), [schema](docs/DATABASE_SCHEMA.md), [API](docs/API_CONTRACT.md), and [progress](docs/DEVELOPMENT_PROGRESS.md).
 

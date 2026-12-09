@@ -58,6 +58,6 @@ Later phases (CRUD, timers, question workflows, review scheduling, analytics, ed
 
 Decisions: baseline stored in settings, no synthetic historical activity; one Express process; no public registration; static Vercel frontend with same-origin API rewrite; localhost API binding; limited dependencies, native form controls instead of shadcn for this small shell; fonts bundled locally; no Recharts until real data requires it.
 
-Environment limitations: actual HTTPS tunnel hostname not supplied; Vercel production proxy and Raspberry Pi hardware cannot be verified locally. Node 24 is the production target; development host currently reports Node 26.
+Environment limitations: actual HTTPS tunnel hostname not supplied; Vercel production proxy and Raspberry Pi hardware cannot be verified locally. The Pi production target is Node 22.23.5; the development host currently reports Node 24.24.0.
 
 Local setup needed: run `pnpm setup` in backend to privately create the real initial account; copy the backend env example for persistent local configuration. Production setup needed: configure the actual tunnel hostname and exact frontend Origin, enable Secure cookies, install the systemd unit and test through Vercel. Neither deployment nor cloud resource provisioning was performed.

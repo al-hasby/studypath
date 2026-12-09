@@ -5,9 +5,12 @@ import { backup, DatabaseSync } from "node:sqlite";
 const [, , expectedOrigin, action, destination] = process.argv;
 const dataDir = "/opt/studypath/backend/data";
 const path = process.env.DATABASE_PATH;
-const port = Number(process.env.PORT || 3001);
+const port = Number(process.env.PORT || 3003);
+const [nodeMajor, nodeMinor, nodePatch] = process.versions.node.split(".").map(Number);
 if (
-  Number(process.versions.node.split(".")[0]) !== 24 ||
+  nodeMajor !== 22 ||
+  nodeMinor < 23 ||
+  (nodeMinor === 23 && nodePatch < 5) ||
   process.env.NODE_ENV !== "production" ||
   process.env.COOKIE_SECURE !== "true" ||
   process.env.APP_ORIGIN !== expectedOrigin ||

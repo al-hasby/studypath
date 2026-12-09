@@ -15,7 +15,7 @@ data="$base/backend/data"
 backups="$data/backups"
 [[ "$stage" =~ ^/tmp/studypath-upload\.[A-Za-z0-9]+$ && "$release_id" =~ ^[A-Za-z0-9-]+$ && -f "$stage/package.tar.gz" ]]
 [[ -f "$envfile" && ! -L "$envfile" && $(stat -c '%u:%a' "$envfile") == "0:600" ]]
-[[ $("$node" -p 'process.versions.node.split(".")[0]') == 24 ]]
+[[ $("$node" -p 'process.versions.node') == 22.23.5 ]]
 id studypath >/dev/null
 command -v pnpm >/dev/null
 command -v curl >/dev/null
