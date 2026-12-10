@@ -51,7 +51,7 @@ try {
   if ($remote -notmatch '^/tmp/studypath-upload\.[A-Za-z0-9]+$') { throw 'Invalid remote staging path.' }
   & scp -P $SshPort $archive $runnerPath "${SshTarget}:$remote/"
   Assert-Exit $LASTEXITCODE 'Uploading StudyPath release'
-  & ssh -p $SshPort $SshTarget "sudo -n bash '$remote/deploy-pi.sh' '$remote' '$release' '$front'"
+  & ssh -t -p $SshPort $SshTarget "sudo bash '$remote/deploy-pi.sh' '$remote' '$release' '$front'"
   Assert-Exit $LASTEXITCODE 'Deploying StudyPath'
 } finally {
   if ($remote -match '^/tmp/studypath-upload\.[A-Za-z0-9]+$') {
