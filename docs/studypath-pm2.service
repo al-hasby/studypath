@@ -1,0 +1,38 @@
+[Unit]
+Description=StudyPath isolated PM2 supervisor
+After=network.target
+Conflicts=studypath.service
+
+[Service]
+Type=simple
+User=studypath
+Group=studypath
+WorkingDirectory=/opt/studypath/current
+Environment=PATH=/opt/studypath/runtime/bin:/usr/bin:/bin
+Environment=HOME=/opt/studypath/backend/data/.home
+Environment=PM2_HOME=/run/studypath-pm2
+Environment=PM2_LOG_FILE_PATH=/dev/null
+Environment=PM2_DUMP_FILE_PATH=/dev/null
+Environment=PM2_DUMP_BACKUP_FILE_PATH=/dev/null
+Environment=PM2_DISABLE_VERSION_CHECK=true
+LoadCredential=production.env:/etc/studypath.env
+RuntimeDirectory=studypath-pm2
+RuntimeDirectoryMode=0700
+LimitCORE=0
+ExecStart=/opt/studypath/runtime/bin/node --max-old-space-size=64 /opt/studypath/runtime/pm2/node_modules/pm2/bin/pm2-runtime start /opt/studypath/current/ecosystem.config.cjs --only studypath-backend
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/studypath/backend/data /run/studypath-pm2
+UMask=0077
+TimeoutStopSec=20
+KillMode=control-group
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

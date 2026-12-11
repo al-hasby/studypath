@@ -1,0 +1,6 @@
+{
+  "name": "studypath-pm2-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": { "pm2": "7.1.2" }
+}

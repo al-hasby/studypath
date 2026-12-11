@@ -57,7 +57,7 @@ The optional AI generator appears in **Impor paket** after configuring the three
 
 ## Production
 
-The [deployment runbook](docs/DEPLOYMENT.md) covers Vercel and SSH/SCP to the Raspberry Pi on port 22, Node.js 22.23.5, localhost port 3003, systemd, the private environment, SQLite backups and the existing Cloudflare Tunnel. Use a single backend process. `scripts/deploy.ps1` prepares `frontend/vercel.json` from the public HTTPS origins and deploys only the StudyPath backend service when explicitly requested.
+The [deployment runbook](docs/DEPLOYMENT.md) covers migration to isolated PM2 fork mode (one instance), Vercel and SSH/SCP to the Raspberry Pi on port 22, Node.js 22.23.5, localhost port 3003, the private environment, SQLite backups and the existing Cloudflare Tunnel. `scripts/deploy.ps1` prepares `frontend/vercel.json` from the public HTTPS origins and deploys only StudyPath when explicitly requested. Review the migration before executing it on production.
 
 See [architecture](docs/ARCHITECTURE.md), [schema](docs/DATABASE_SCHEMA.md), [API](docs/API_CONTRACT.md), and [progress](docs/DEVELOPMENT_PROGRESS.md).
 

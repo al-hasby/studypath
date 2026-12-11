@@ -1,0 +1,27 @@
+module.exports = {
+  apps: [{
+    name: "studypath-backend",
+    cwd: "/opt/studypath/current",
+    script: "src/server.js",
+    interpreter: "/opt/studypath/runtime/bin/node",
+    // Only the child Node process loads secrets; PM2 stores a path, not values.
+    node_args: ["--max-old-space-size=128", "--env-file=/run/credentials/studypath-pm2.service/production.env"],
+    exec_mode: "fork",
+    instances: 1,
+    watch: false,
+    autorestart: true,
+    restart_delay: 5000,
+    min_uptime: "10s",
+    max_restarts: 10,
+    kill_timeout: 15000,
+    max_memory_restart: "160M",
+    filter_env: true,
+    pmx: false,
+    automation: false,
+    vizion: false,
+    disable_logs: true,
+    out_file: "/dev/null",
+    error_file: "/dev/null",
+    env: { NODE_ENV: "production", HOST: "127.0.0.1", PORT: "3003" },
+  }],
+};

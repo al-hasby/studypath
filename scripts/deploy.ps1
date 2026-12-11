@@ -39,12 +39,15 @@ $remote = $null
 New-Item -ItemType Directory -Force -Path $local | Out-Null
 try {
   $backend = Join-Path $root 'backend'
-  Copy-Item -LiteralPath (Join-Path $root 'docs/studypath.service') -Destination $local
+  foreach ($file in @('studypath-pm2.service', 'ecosystem.config.cjs')) {
+    $content = (Get-Content -LiteralPath (Join-Path $root "docs/$file") -Raw).Replace("`r`n","`n")
+    [IO.File]::WriteAllText((Join-Path $local $file),$content,[Text.UTF8Encoding]::new($false))
+  }
   $runner = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'deploy-pi.sh') -Raw).Replace("`r`n","`n")
   $runnerPath = Join-Path $local 'deploy-pi.sh'
   [IO.File]::WriteAllText($runnerPath,$runner,[Text.UTF8Encoding]::new($false))
   $archive = Join-Path $local 'package.tar.gz'
-  & tar -czf $archive -C $backend package.json pnpm-lock.yaml src -C $local studypath.service
+  & tar -czf $archive -C $backend package.json pnpm-lock.yaml src -C $local studypath-pm2.service ecosystem.config.cjs
   Assert-Exit $LASTEXITCODE 'Packaging backend'
   $remote = (& ssh -p $SshPort $SshTarget 'mktemp -d /tmp/studypath-upload.XXXXXXXX' | Select-Object -Last 1)
   Assert-Exit $LASTEXITCODE 'Creating remote staging directory'
